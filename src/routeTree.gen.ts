@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CareerRouteImport } from './routes/career'
+import { Route as ProjectRouteImport } from './routes/project'
 import { Route as ReverseRouteImport } from './routes/reverse'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CareerRoute = CareerRouteImport.update({
   path: '/career',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectRoute = ProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReverseRoute = ReverseRouteImport.update({
   id: '/reverse',
   path: '/reverse',
@@ -32,30 +38,34 @@ const ReverseRoute = ReverseRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/career': typeof CareerRoute
+  '/project': typeof ProjectRoute
   '/reverse': typeof ReverseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/career': typeof CareerRoute
+  '/project': typeof ProjectRoute
   '/reverse': typeof ReverseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/career': typeof CareerRoute
+  '/project': typeof ProjectRoute
   '/reverse': typeof ReverseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/career' | '/reverse'
+  fullPaths: '/' | '/career' | '/project' | '/reverse'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/career' | '/reverse'
-  id: '__root__' | '/' | '/career' | '/reverse'
+  to: '/' | '/career' | '/project' | '/reverse'
+  id: '__root__' | '/' | '/career' | '/project' | '/reverse'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CareerRoute: typeof CareerRoute
+  ProjectRoute: typeof ProjectRoute
   ReverseRoute: typeof ReverseRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/project': {
+      id: '/project'
+      path: '/project'
+      fullPath: '/project'
+      preLoaderRoute: typeof ProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reverse': {
       id: '/reverse'
       path: '/reverse'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CareerRoute: CareerRoute,
+  ProjectRoute: ProjectRoute,
   ReverseRoute: ReverseRoute,
 }
 export const routeTree = rootRouteImport
