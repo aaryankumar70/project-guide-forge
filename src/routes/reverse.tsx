@@ -1,0 +1,168 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { motion } from "motion/react";
+import { useState } from "react";
+import { reverseRoadmapFn } from "@/lib/pathforge.functions";
+import type { ReverseRoadmap } from "@/types/pathforge";
+import {
+  Badge,
+  ErrorState,
+  LoadingState,
+  PageShell,
+  PromptForm,
+  ResetButton,
+} from "@/components/pathforge/Shared";
+
+export const Route = createFileRoute("/reverse")({
+  head: () => ({
+    meta: [
+      { title: "Reverse Roadmap — PathForge" },
+      {
+        name: "description",
+        content:
+          "Name a product you want to build and see every skill, technology and learning step it takes.",
+      },
+      { property: "og:title", content: "Reverse Roadmap — PathForge" },
+      {
+        property: "og:description",
+        content: "From product ambition to the exact stack and skills you need to learn.",
+      },
+    ],
+  }),
+  component: ReversePage,
+});
+
+const PRESETS = [
+  "I want to build Netflix",
+  "I want to build Spotify",
+  "I want to build ChatGPT",
+  "I want to build Instagram",
+];
+
+function ReversePage() {
+  const generate = useServerFn(reverseRoadmapFn);
+  const [lastPrompt, setLastPrompt] = useState("");
+
+  const mutation = useMutation({
+    mutationFn: (prompt: string) => generate({ data: { prompt } }) as Promise<ReverseRoadmap>,
+  });
+
+  const run = (prompt: string) => {
+    setLastPrompt(prompt);
+    mutation.mutate(prompt);
+  };
+
+  const data = mutation.data;
+
+  return (
+    <PageShell
+      eyebrow="Feature 02"
+      title="Reverse Roadmap"
+      subtitle="Start from the product you dream of building. We'll work backwards to the skills."
+    >
+      {!data && !mutation.isPending && !mutation.isError && (
+        <PromptForm
+          placeholder="e.g. I want to build Airbnb"
+          presets={PRESETS}
+          presetLabel="Try a product"
+          submitLabel="Reverse it"
+          loading={mutation.isPending}
+          onSubmit={run}
+        />
+      )}
+
+      {mutation.isPending && <LoadingState label="Working backwards from your product…" />}
+
+      {mutation.isError && (
+        <ErrorState
+          message={
+            mutation.error instanceof Error
+              ? mutation.error.message
+              : "We couldn't reach the AI service."
+          }
+          onRetry={() => (lastPrompt ? run(lastPrompt) : mutation.reset())}
+        />
+      )}
+
+      {data && !mutation.isPending && (
+        <div className="mx-auto max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="glass-panel p-6 sm:p-8"
+          >
+            <h2 className="text-2xl font-semibold">{data.product_idea}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{data.overview}</p>
+          </motion.div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="glass-panel glass-lift p-6">
+              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                Total time
+              </p>
+              <p className="mt-2 text-lg font-semibold">{data.total_estimated_time}</p>
+            </div>
+            <div className="glass-panel glass-lift p-6">
+              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                Overall difficulty
+              </p>
+              <p className="mt-2 text-lg font-semibold">{data.overall_difficulty}</p>
+            </div>
+          </div>
+
+          <div className="mt-10 space-y-8">
+            {data.skills_and_tech.map((category, categoryIndex) => (
+              <motion.section
+                key={category.category}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: categoryIndex * 0.06 }}
+              >
+                <h3 className="flex items-center gap-3 text-lg font-semibold">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                    {category.order}
+                  </span>
+                  {category.category}
+                </h3>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {category.items.map((item) => (
+                    <div key={item.name} className="glass-panel glass-lift p-5">
+                      <h4 className="font-semibold">{item.name}</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {item.why_needed}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <Badge tone="primary">{item.difficulty}</Badge>
+                        <Badge>{item.estimated_time}</Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.section>
+            ))}
+          </div>
+
+          <section className="mt-12">
+            <h3 className="text-lg font-semibold">Learning sequence</h3>
+            <div className="relative mt-5 pl-8">
+              <span className="absolute left-3 top-2 bottom-2 w-px bg-border" />
+              <div className="space-y-3">
+                {data.learning_sequence.map((step, index) => (
+                  <div key={step} className="glass-panel relative p-4 text-sm">
+                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                      {index + 1}
+                    </span>
+                    {step}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <ResetButton label="Try Another Product" onClick={() => mutation.reset()} />
+        </div>
+      )}
+    </PageShell>
+  );
+}
