@@ -66,6 +66,17 @@ const projectSchema = obj({
     items: obj({ step: num, title: str, details: str, estimated_duration: str }),
   },
   total_estimated_duration: str,
+  requires_ai: { type: "boolean" },
+  ai_models: {
+    type: "array",
+    items: obj({
+      name: str,
+      provider: str,
+      use_case: str,
+      why_this_model: str,
+      cost_note: str,
+    }),
+  },
 });
 
 const BASE = `You are PathForge, an expert career and engineering mentor.
@@ -95,7 +106,11 @@ export function generateProjectBreakdown(project: string) {
   return generateStructured<ProjectBreakdown>({
     schemaName: "project_breakdown",
     schema: projectSchema,
-    instructions: `${BASE}\nGive a technical breakdown for the requested project: description, recommended frontend/backend/database stacks with reasoning, 2-5 APIs or services, required skills as short tags, and a 6-10 step execution plan with durations.`,
+    instructions: `${BASE}
+Give a technical breakdown for the requested project: description, recommended frontend/backend/database stacks with reasoning, 2-5 APIs or services, required skills as short tags, and a 6-10 step execution plan with durations.
+Also decide whether the project genuinely needs AI/ML. Set requires_ai to true only if it does.
+If requires_ai is true, list 2-4 concrete, real, currently available models (e.g. GPT-5 class, Gemini, Claude, Llama, Whisper, embedding or vision models) with provider, the exact use case in this project, why that model fits, and a short cost/hosting note.
+If requires_ai is false, return an empty ai_models array.`,
     input: `Project idea: ${project}`,
   });
 }

@@ -3,10 +3,11 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "./theme";
+import { Logo } from "./Logo";
 
 const links = [
   { to: "/career", label: "Career" },
-  { to: "/reverse", label: "Reverse" },
+  { to: "/idea", label: "Idea" },
   { to: "/project", label: "Project" },
 ] as const;
 
@@ -16,11 +17,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-4 pt-4">
-      <nav className="glass-panel mx-auto flex max-w-[1100px] items-center justify-between px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-            P
-          </span>
+      <nav className="glass-panel glass-hairline mx-auto flex max-w-[1100px] items-center justify-between px-4 py-3 sm:px-6">
+        <Link to="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <Logo className="h-8 w-8 transition-transform duration-500 group-hover:rotate-[-8deg]" />
           <span className="font-display text-lg font-semibold tracking-tight">PathForge</span>
         </Link>
 

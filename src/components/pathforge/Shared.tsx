@@ -21,10 +21,11 @@ export function PageShell({
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto max-w-2xl text-center"
       >
-        <span className="glass-panel inline-block rounded-full px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+        <span className="glass-panel glass-hairline inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           {eyebrow}
         </span>
-        <h1 className="mt-5 text-4xl font-semibold sm:text-5xl">{title}</h1>
+        <h1 className="shine-text mt-5 text-4xl font-semibold sm:text-5xl">{title}</h1>
         <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>
       </motion.div>
       <div className="mt-10">{children}</div>
@@ -61,7 +62,7 @@ export function PromptForm({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="glass-panel mx-auto max-w-2xl p-5 sm:p-6"
+      className="glass-panel glass-hairline premium-border mx-auto max-w-2xl p-5 sm:p-6"
     >
       <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
         <input
@@ -74,7 +75,7 @@ export function PromptForm({
         <button
           type="submit"
           disabled={loading || value.trim().length < 2}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all hover:opacity-90 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_10px_30px_-12px_var(--primary)] transition-all hover:-translate-y-0.5 hover:opacity-95 disabled:translate-y-0 disabled:opacity-50"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
           {submitLabel}

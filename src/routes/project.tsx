@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { projectBreakdownFn } from "@/lib/pathforge.functions";
 import type { ProjectBreakdown, StackChoice } from "@/types/pathforge";
@@ -118,6 +118,36 @@ function ProjectPage() {
               ))}
             </div>
           </Section>
+
+          {data.requires_ai && data.ai_models.length > 0 && (
+            <Section title="Recommended AI models" defaultOpen>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {data.ai_models.map((model) => (
+                  <div
+                    key={model.name}
+                    className="premium-border rounded-2xl border border-border bg-background/40 p-5"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/20">
+                          <Sparkles className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold">{model.name}</p>
+                          <p className="text-xs text-muted-foreground">{model.provider}</p>
+                        </div>
+                      </div>
+                      <Badge tone="primary">{model.use_case}</Badge>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {model.why_this_model}
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground/80">{model.cost_note}</p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
 
           <Section title="Required skills">
             <div className="flex flex-wrap gap-2">

@@ -14,23 +14,23 @@ import {
   ResetButton,
 } from "@/components/pathforge/Shared";
 
-export const Route = createFileRoute("/reverse")({
+export const Route = createFileRoute("/idea")({
   head: () => ({
     meta: [
-      { title: "Reverse Roadmap — PathForge" },
+      { title: "Idea Breakdown — PathForge" },
       {
         name: "description",
         content:
-          "Name a product you want to build and see every skill, technology and learning step it takes.",
+          "Name an idea you want to build and see every skill, technology and learning step it takes.",
       },
-      { property: "og:title", content: "Reverse Roadmap — PathForge" },
+      { property: "og:title", content: "Idea Breakdown — PathForge" },
       {
         property: "og:description",
-        content: "From product ambition to the exact stack and skills you need to learn.",
+        content: "From a raw idea to the exact stack and skills you need to learn.",
       },
     ],
   }),
-  component: ReversePage,
+  component: IdeaPage,
 });
 
 const PRESETS = [
@@ -40,7 +40,7 @@ const PRESETS = [
   "I want to build Instagram",
 ];
 
-function ReversePage() {
+function IdeaPage() {
   const generate = useServerFn(reverseRoadmapFn);
   const [lastPrompt, setLastPrompt] = useState("");
 
@@ -58,21 +58,21 @@ function ReversePage() {
   return (
     <PageShell
       eyebrow="Feature 02"
-      title="Reverse Roadmap"
-      subtitle="Start from the product you dream of building. We'll work backwards to the skills."
+      title="Idea Breakdown"
+      subtitle="Start from the idea you dream of building. We'll break it into skills and technology."
     >
       {!data && !mutation.isPending && !mutation.isError && (
         <PromptForm
           placeholder="e.g. I want to build Airbnb"
           presets={PRESETS}
-          presetLabel="Try a product"
-          submitLabel="Reverse it"
+          presetLabel="Try an idea"
+          submitLabel="Break it down"
           loading={mutation.isPending}
           onSubmit={run}
         />
       )}
 
-      {mutation.isPending && <LoadingState label="Working backwards from your product…" />}
+      {mutation.isPending && <LoadingState label="Breaking down your idea…" />}
 
       {mutation.isError && (
         <ErrorState
@@ -160,7 +160,7 @@ function ReversePage() {
             </div>
           </section>
 
-          <ResetButton label="Try Another Product" onClick={() => mutation.reset()} />
+          <ResetButton label="Try Another Idea" onClick={() => mutation.reset()} />
         </div>
       )}
     </PageShell>
