@@ -14,7 +14,7 @@ import {
   ResetButton,
 } from "@/components/pathforge/Shared";
 
-export const Route = createFileRoute("/reverse")({
+export const Route = createFileRoute("/idea")({
   head: () => ({
     meta: [
       { title: "Reverse Roadmap — PathForge" },
