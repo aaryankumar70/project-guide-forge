@@ -66,6 +66,17 @@ const projectSchema = obj({
     items: obj({ step: num, title: str, details: str, estimated_duration: str }),
   },
   total_estimated_duration: str,
+  requires_ai: { type: "boolean" },
+  ai_models: {
+    type: "array",
+    items: obj({
+      name: str,
+      provider: str,
+      use_case: str,
+      why_this_model: str,
+      cost_note: str,
+    }),
+  },
 });
 
 const BASE = `You are PathForge, an expert career and engineering mentor.
