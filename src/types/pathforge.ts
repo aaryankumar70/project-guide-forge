@@ -58,6 +58,14 @@ export interface ExecutionStep {
   estimated_duration: string;
 }
 
+export interface AiModelRecommendation {
+  name: string;
+  provider: string;
+  use_case: string;
+  why_this_model: string;
+  cost_note: string;
+}
+
 export interface ProjectBreakdown {
   project_name: string;
   description: string;
@@ -68,4 +76,6 @@ export interface ProjectBreakdown {
   required_skills: string[];
   execution_plan: ExecutionStep[];
   total_estimated_duration: string;
+  requires_ai: boolean;
+  ai_models: AiModelRecommendation[];
 }
