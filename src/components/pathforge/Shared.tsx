@@ -14,21 +14,23 @@ export function PageShell({
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto w-full max-w-[1100px] px-4 pb-24 pt-12 sm:px-6">
+    <main className="mx-auto w-full max-w-[1180px] px-4 pb-24 pt-10 sm:px-6">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-2xl text-center"
+        transition={{ duration: 0.3 }}
+        className="brutal-box glass-hairline relative overflow-hidden p-6 sm:p-9"
       >
-        <span className="glass-panel glass-hairline inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+        <span className="brutal-label inline-block border-[3px] border-ink bg-primary px-3 py-1 text-primary-foreground">
           {eyebrow}
         </span>
-        <h1 className="shine-text mt-5 text-4xl font-semibold sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>
+        <h1 className="shine-text mt-5 text-5xl sm:text-7xl">{title}</h1>
+        <p className="mt-4 max-w-2xl border-l-[6px] border-ink bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground">
+          {subtitle}
+        </p>
+        <span className="dot-grid pointer-events-none absolute -right-6 -bottom-6 hidden h-32 w-32 opacity-60 sm:block" />
       </motion.div>
-      <div className="mt-10">{children}</div>
+      <div className="mt-8">{children}</div>
     </main>
   );
 }
@@ -57,12 +59,14 @@ export function PromptForm({
     onSubmit(trimmed);
   };
 
+  const swatch = ["bg-acid", "bg-secondary", "bg-punch", "bg-accent", "bg-electric"];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="glass-panel glass-hairline premium-border mx-auto max-w-2xl p-5 sm:p-6"
+      transition={{ duration: 0.3 }}
+      className="glass-panel premium-border p-5 sm:p-7"
     >
       <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
         <input
@@ -70,23 +74,21 @@ export function PromptForm({
           onChange={(event) => setValue(event.target.value)}
           placeholder={placeholder}
           maxLength={200}
-          className="w-full rounded-2xl border border-border bg-background/60 px-4 py-3 text-sm outline-none transition-shadow placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+          className="w-full border-[3px] border-ink bg-background px-4 py-3 text-sm font-bold outline-none placeholder:font-normal placeholder:text-muted-foreground focus:bg-acid focus:text-ink"
         />
         <button
           type="submit"
           disabled={loading || value.trim().length < 2}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_10px_30px_-12px_var(--primary)] transition-all hover:-translate-y-0.5 hover:opacity-95 disabled:translate-y-0 disabled:opacity-50"
+          className="brutal-btn inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-sm text-primary-foreground"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
           {submitLabel}
         </button>
       </form>
 
-      <p className="mt-5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-        {presetLabel}
-      </p>
+      <p className="brutal-label mt-6 inline-block border-b-[3px] border-ink pb-1">{presetLabel}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        {presets.map((preset) => (
+        {presets.map((preset, index) => (
           <button
             key={preset}
             type="button"
@@ -95,7 +97,7 @@ export function PromptForm({
               setValue(preset);
               onSubmit(preset);
             }}
-            className="rounded-full border border-border bg-background/50 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-50"
+            className={`brutal-btn px-3 py-2 text-[11px] text-ink disabled:opacity-50 ${swatch[index % swatch.length]}`}
           >
             {preset}
           </button>
@@ -110,8 +112,8 @@ export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?
     <span
       className={
         tone === "primary"
-          ? "rounded-full bg-primary/12 px-2.5 py-1 text-xs font-medium text-primary"
-          : "rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground"
+          ? "inline-block border-[3px] border-ink bg-primary px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-primary-foreground"
+          : "inline-block border-[3px] border-ink bg-acid px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ink"
       }
     >
       {children}
@@ -121,19 +123,19 @@ export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?
 
 export function LoadingState({ label }: { label: string }) {
   return (
-    <div className="mx-auto mt-10 max-w-3xl space-y-4">
-      <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+    <div className="space-y-4">
+      <div className="marquee-strip flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase">
         <Loader2 className="h-4 w-4 animate-spin" />
         {label}
       </div>
       {[0, 1, 2].map((index) => (
-        <div key={index} className="glass-panel animate-pulse p-6">
-          <div className="h-4 w-1/3 rounded-full bg-muted" />
-          <div className="mt-4 h-3 w-full rounded-full bg-muted" />
-          <div className="mt-2 h-3 w-4/5 rounded-full bg-muted" />
+        <div key={index} className="brutal-box animate-pulse p-6">
+          <div className="h-6 w-1/3 bg-primary" />
+          <div className="mt-4 h-3 w-full bg-muted" />
+          <div className="mt-2 h-3 w-4/5 bg-muted" />
           <div className="mt-5 flex gap-2">
-            <div className="h-6 w-24 rounded-full bg-muted" />
-            <div className="h-6 w-20 rounded-full bg-muted" />
+            <div className="h-7 w-24 bg-secondary" />
+            <div className="h-7 w-20 bg-acid" />
           </div>
         </div>
       ))}
@@ -143,14 +145,18 @@ export function LoadingState({ label }: { label: string }) {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <div className="glass-panel mx-auto mt-10 max-w-md p-8 text-center">
-      <TriangleAlert className="mx-auto h-6 w-6 text-destructive" />
-      <h2 className="mt-4 text-lg font-semibold">Something went wrong</h2>
-      <p className="mt-2 text-sm text-muted-foreground">{message}</p>
+    <div className="glass-panel mx-auto max-w-xl border-[3px] p-8 text-center">
+      <div className="stripe-fill mx-auto grid h-14 w-14 place-items-center border-[3px] border-ink">
+        <TriangleAlert className="h-6 w-6 text-ink" />
+      </div>
+      <h2 className="mt-5 text-2xl">Something broke</h2>
+      <p className="mt-3 border-[3px] border-ink bg-destructive px-3 py-2 text-sm font-bold text-destructive-foreground">
+        {message}
+      </p>
       <button
         type="button"
         onClick={onRetry}
-        className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+        className="brutal-btn mt-6 inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm text-primary-foreground"
       >
         <RefreshCw className="h-4 w-4" /> Try again
       </button>
@@ -164,7 +170,7 @@ export function ResetButton({ label, onClick }: { label: string; onClick: () => 
       <button
         type="button"
         onClick={onClick}
-        className="glass-panel glass-lift inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold"
+        className="brutal-btn inline-flex items-center gap-2 bg-acid px-6 py-4 text-sm text-ink"
       >
         <RefreshCw className="h-4 w-4" /> {label}
       </button>

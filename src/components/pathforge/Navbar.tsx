@@ -11,25 +11,34 @@ const links = [
   { to: "/project", label: "Project" },
 ] as const;
 
+const TICKER = "ROADMAPS ✱ SKILLS ✱ STACKS ✱ NO FLUFF ✱ BUILD IT RAW ✱ ";
+
 export function Navbar() {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4">
-      <nav className="glass-panel glass-hairline mx-auto flex max-w-[1100px] items-center justify-between px-4 py-3 sm:px-6">
-        <Link to="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Logo className="h-8 w-8 transition-transform duration-500 group-hover:rotate-[-8deg]" />
-          <span className="font-display text-lg font-semibold tracking-tight">PathForge</span>
+    <header className="sticky top-0 z-50">
+      <div className="marquee-strip py-1">
+        <div className="marquee-track brutal-label">
+          <span className="pr-4">{TICKER.repeat(6)}</span>
+          <span className="pr-4">{TICKER.repeat(6)}</span>
+        </div>
+      </div>
+
+      <nav className="flex items-center justify-between border-b-[3px] border-ink bg-background px-4 py-3 sm:px-6">
+        <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
+          <Logo className="h-9 w-9 transition-transform duration-150 group-hover:rotate-[-6deg]" />
+          <span className="font-display text-xl tracking-tight">PathForge</span>
         </Link>
 
-        <div className="hidden items-center gap-1 sm:flex">
+        <div className="hidden items-center gap-2 sm:flex">
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              activeProps={{ className: "bg-accent text-foreground" }}
+              className="brutal-btn bg-card px-4 py-2 text-xs"
+              activeProps={{ className: "bg-primary text-primary-foreground" }}
             >
               {link.label}
             </Link>
@@ -37,13 +46,13 @@ export function Navbar() {
           <ThemeButton theme={theme} toggle={toggle} />
         </div>
 
-        <div className="flex items-center gap-1 sm:hidden">
+        <div className="flex items-center gap-2 sm:hidden">
           <ThemeButton theme={theme} toggle={toggle} />
           <button
             type="button"
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="brutal-btn grid h-10 w-10 place-items-center bg-secondary"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -56,15 +65,15 @@ export function Navbar() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="glass-panel mx-auto mt-2 flex max-w-[1100px] flex-col gap-1 p-2 sm:hidden"
+            className="flex flex-col gap-2 border-b-[3px] border-ink bg-background p-3 sm:hidden"
           >
             {links.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                activeProps={{ className: "bg-accent text-foreground" }}
+                className="brutal-btn bg-card px-4 py-3 text-sm"
+                activeProps={{ className: "bg-primary text-primary-foreground" }}
               >
                 {link.label}
               </Link>
@@ -82,7 +91,7 @@ function ThemeButton({ theme, toggle }: { theme: string; toggle: () => void }) {
       type="button"
       onClick={toggle}
       aria-label="Toggle theme"
-      className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      className="brutal-btn grid h-10 w-10 place-items-center bg-accent text-accent-foreground"
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

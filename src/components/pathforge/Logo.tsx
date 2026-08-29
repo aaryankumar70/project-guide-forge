@@ -2,33 +2,22 @@ export function Logo({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} role="img" aria-label="PathForge logo">
       <defs>
-        <linearGradient id="pf-logo-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="oklch(0.82 0.11 195)" />
-          <stop offset="55%" stopColor="oklch(0.62 0.14 240)" />
-          <stop offset="100%" stopColor="oklch(0.58 0.17 295)" />
-        </linearGradient>
+        <pattern id="pf-stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="var(--acid)" />
+          <rect width="4" height="8" fill="var(--primary)" />
+        </pattern>
       </defs>
-      <rect width="64" height="64" rx="17" fill="url(#pf-logo-grad)" />
-      <rect
-        x="1"
-        y="1"
-        width="62"
-        height="62"
-        rx="16"
-        fill="none"
-        stroke="oklch(1 0 0 / 28%)"
-        strokeWidth="1.5"
-      />
+      <rect x="4" y="4" width="56" height="56" fill="var(--ink)" />
+      <rect x="0" y="0" width="56" height="56" fill="url(#pf-stripes)" stroke="var(--ink)" strokeWidth="4" />
+      <rect x="0" y="0" width="28" height="28" fill="var(--electric)" stroke="var(--ink)" strokeWidth="4" />
       <path
-        d="M18 46 C18 32 30 34 34 26 C37 20 32 16 27 18"
+        d="M8 46 L20 46 L20 30 L36 30 L36 14 L50 14"
         fill="none"
-        stroke="oklch(1 0 0)"
-        strokeWidth="4.5"
-        strokeLinecap="round"
+        stroke="var(--ink)"
+        strokeWidth="6"
+        strokeLinecap="square"
       />
-      <circle cx="18" cy="46" r="5" fill="oklch(1 0 0)" />
-      <circle cx="44" cy="20" r="6.5" fill="oklch(1 0 0 / 92%)" />
-      <circle cx="44" cy="20" r="2.6" fill="oklch(0.62 0.14 240)" />
+      <rect x="42" y="6" width="16" height="16" fill="var(--punch)" stroke="var(--ink)" strokeWidth="4" />
     </svg>
   );
 }
