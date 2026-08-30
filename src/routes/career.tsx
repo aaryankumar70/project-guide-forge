@@ -92,7 +92,7 @@ function CareerPage() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-center text-2xl font-semibold">{mutation.data.career}</h2>
           <div className="relative mt-8 pl-8">
-            <span className="absolute left-3 top-2 bottom-2 w-px bg-border" />
+            <span className="absolute left-3 top-2 bottom-2 w-[3px] bg-ink" />
             <div className="space-y-5">
               {mutation.data.roadmap.map((node, index) => (
                 <RoadmapCard key={`${node.order}-${node.skill}`} node={node} index={index} />

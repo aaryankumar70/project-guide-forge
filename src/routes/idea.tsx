@@ -146,7 +146,7 @@ function IdeaPage() {
           <section className="mt-12">
             <h3 className="text-lg font-semibold">Learning sequence</h3>
             <div className="relative mt-5 pl-8">
-              <span className="absolute left-3 top-2 bottom-2 w-px bg-border" />
+              <span className="absolute left-3 top-2 bottom-2 w-[3px] bg-ink" />
               <div className="space-y-3">
                 {data.learning_sequence.map((step, index) => (
                   <div key={step} className="glass-panel relative p-4 text-sm">

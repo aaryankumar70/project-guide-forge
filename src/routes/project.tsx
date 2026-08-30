@@ -111,7 +111,7 @@ function ProjectPage() {
           <Section title="APIs & services">
             <div className="grid gap-3 sm:grid-cols-2">
               {data.apis.map((api) => (
-                <div key={api.name} className="rounded-2xl border border-border bg-background/40 p-4">
+                <div key={api.name} className="brutal-box p-4">
                   <p className="text-sm font-semibold">{api.name}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{api.purpose}</p>
                 </div>
@@ -125,11 +125,11 @@ function ProjectPage() {
                 {data.ai_models.map((model) => (
                   <div
                     key={model.name}
-                    className="premium-border rounded-2xl border border-border bg-background/40 p-5"
+                    className="premium-border brutal-box p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2">
-                        <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/20">
+                        <span className="grid h-8 w-8 place-items-center rounded-xl bg-acid text-ink border-[3px] border-ink">
                           <Sparkles className="h-4 w-4" />
                         </span>
                         <div>
@@ -161,12 +161,12 @@ function ProjectPage() {
 
           <Section title="Execution plan" defaultOpen>
             <div className="relative pl-8">
-              <span className="absolute left-3 top-2 bottom-2 w-px bg-border" />
+              <span className="absolute left-3 top-2 bottom-2 w-[3px] bg-ink" />
               <div className="space-y-3">
                 {data.execution_plan.map((step) => (
                   <div
                     key={step.step}
-                    className="relative rounded-2xl border border-border bg-background/40 p-4"
+                    className="relative brutal-box p-4"
                   >
                     <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
                       {step.step}
@@ -191,7 +191,7 @@ function ProjectPage() {
 
 function StackCard({ label, stack }: { label: string; stack: StackChoice }) {
   return (
-    <div className="rounded-2xl border border-border bg-background/40 p-5">
+    <div className="brutal-box p-5">
       <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">{label}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {stack.suggested_technologies.map((tech) => (
