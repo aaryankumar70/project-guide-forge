@@ -129,7 +129,7 @@ function ProjectPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2">
-                        <span className="grid h-8 w-8 place-items-center rounded-xl bg-acid text-ink border-[3px] border-ink">
+                        <span className="grid h-8 w-8 place-items-center bg-acid text-ink border-[3px] border-ink">
                           <Sparkles className="h-4 w-4" />
                         </span>
                         <div>
@@ -168,7 +168,7 @@ function ProjectPage() {
                     key={step.step}
                     className="relative brutal-box p-4"
                   >
-                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center border-[3px] border-ink bg-primary text-[11px] font-bold text-primary-foreground">
                       {step.step}
                     </span>
                     <div className="flex flex-wrap items-center justify-between gap-2">

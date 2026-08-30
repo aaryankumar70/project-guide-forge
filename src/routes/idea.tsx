@@ -120,7 +120,7 @@ function IdeaPage() {
                 transition={{ duration: 0.45, delay: categoryIndex * 0.06 }}
               >
                 <h3 className="flex items-center gap-3 text-lg font-semibold">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                  <span className="grid h-6 w-6 place-items-center border-[3px] border-ink bg-primary text-[11px] font-bold text-primary-foreground">
                     {category.order}
                   </span>
                   {category.category}
@@ -150,7 +150,7 @@ function IdeaPage() {
               <div className="space-y-3">
                 {data.learning_sequence.map((step, index) => (
                   <div key={step} className="glass-panel relative p-4 text-sm">
-                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center border-[3px] border-ink bg-primary text-[11px] font-bold text-primary-foreground">
                       {index + 1}
                     </span>
                     {step}
