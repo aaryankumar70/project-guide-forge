@@ -110,7 +110,7 @@ async function generateWithGateway<T>(
   }
 }
 const GEMINI_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent";
 
 /** Gemini rejects JSON-Schema keywords it doesn't know (e.g. additionalProperties). */
 function toGeminiSchema(node: unknown): unknown {
