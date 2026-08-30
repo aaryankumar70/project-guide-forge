@@ -17,8 +17,26 @@ export async function generateStructured<T>(options: {
   input: string;
 }): Promise<T> {
   const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) throw new AiError("AI is not configured.");
+  if (!apiKey) return generateWithGemini<T>(options);
 
+  try {
+    return await generateWithGateway<T>(options, apiKey);
+  } catch (error) {
+    if (error instanceof AiFallbackError && process.env["GEMINI_API_KEY"]) {
+      return generateWithGemini<T>(options);
+    }
+    if (error instanceof AiFallbackError) throw new AiError(error.message);
+    throw error;
+  }
+}
+
+/** Gateway failures that should fall back to a directly-configured Gemini key. */
+class AiFallbackError extends Error {}
+
+async function generateWithGateway<T>(
+  options: { schemaName: string; schema: JsonSchema; instructions: string; input: string },
+  apiKey: string,
+): Promise<T> {
   const res = await fetch(GATEWAY_URL, {
     method: "POST",
     headers: {
