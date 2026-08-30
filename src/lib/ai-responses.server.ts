@@ -17,8 +17,26 @@ export async function generateStructured<T>(options: {
   input: string;
 }): Promise<T> {
   const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) throw new AiError("AI is not configured.");
+  if (!apiKey) return generateWithGemini<T>(options);
 
+  try {
+    return await generateWithGateway<T>(options, apiKey);
+  } catch (error) {
+    if (error instanceof AiFallbackError && process.env["GEMINI_API_KEY"]) {
+      return generateWithGemini<T>(options);
+    }
+    if (error instanceof AiFallbackError) throw new AiError(error.message);
+    throw error;
+  }
+}
+
+/** Gateway failures that should fall back to a directly-configured Gemini key. */
+class AiFallbackError extends Error {}
+
+async function generateWithGateway<T>(
+  options: { schemaName: string; schema: JsonSchema; instructions: string; input: string },
+  apiKey: string,
+): Promise<T> {
   const res = await fetch(GATEWAY_URL, {
     method: "POST",
     headers: {
@@ -46,7 +64,9 @@ export async function generateStructured<T>(options: {
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => "");
     if (res.status === 429) throw new AiError("Too many requests right now. Please try again shortly.");
-    if (res.status === 402) throw new AiError("AI credits are exhausted. Please add credits to continue.");
+    if (res.status === 402 || res.status === 401 || res.status === 403) {
+      throw new AiFallbackError("AI credits are exhausted. Please add credits to continue.");
+    }
     throw new AiError(`The AI service returned an error (${res.status}). ${detail.slice(0, 200)}`);
   }
 
@@ -80,6 +100,74 @@ export async function generateStructured<T>(options: {
       }
     }
   }
+
+  if (!text.trim()) throw new AiError("The AI returned an empty response. Please try again.");
+
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new AiError("The AI returned an unreadable response. Please try again.");
+  }
+}
+const GEMINI_URL =
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent";
+
+/** Gemini rejects JSON-Schema keywords it doesn't know (e.g. additionalProperties). */
+function toGeminiSchema(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(toGeminiSchema);
+  if (!node || typeof node !== "object") return node;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+    if (key === "additionalProperties" || key === "$schema" || key === "strict") continue;
+    if (key === "properties" && value && typeof value === "object") {
+      const props: Record<string, unknown> = {};
+      for (const [name, sub] of Object.entries(value as Record<string, unknown>)) {
+        props[name] = toGeminiSchema(sub);
+      }
+      out["properties"] = props;
+      out["propertyOrdering"] = Object.keys(props);
+      continue;
+    }
+    out[key] = toGeminiSchema(value);
+  }
+  return out;
+}
+
+async function generateWithGemini<T>(options: {
+  schemaName: string;
+  schema: JsonSchema;
+  instructions: string;
+  input: string;
+}): Promise<T> {
+  const key = process.env["GEMINI_API_KEY"];
+  if (!key) throw new AiError("AI is not configured.");
+
+  const res = await fetch(GEMINI_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: options.instructions }] },
+      contents: [{ role: "user", parts: [{ text: options.input }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: toGeminiSchema(options.schema),
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    if (res.status === 429) throw new AiError("Too many requests right now. Please try again shortly.");
+    if (res.status === 401 || res.status === 403) {
+      throw new AiError("The configured Gemini API key was rejected. Please check the key.");
+    }
+    throw new AiError(`The AI service returned an error (${res.status}). ${detail.slice(0, 200)}`);
+  }
+
+  const payload = (await res.json()) as any;
+  const text: string = (payload?.candidates?.[0]?.content?.parts ?? [])
+    .map((part: any) => (typeof part?.text === "string" ? part.text : ""))
+    .join("");
 
   if (!text.trim()) throw new AiError("The AI returned an empty response. Please try again.");
 
