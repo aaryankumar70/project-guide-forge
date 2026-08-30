@@ -192,7 +192,7 @@ function ProjectPage() {
 function StackCard({ label, stack }: { label: string; stack: StackChoice }) {
   return (
     <div className="brutal-box p-5">
-      <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className="brutal-label">{label}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {stack.suggested_technologies.map((tech) => (
           <Badge key={tech} tone="primary">
@@ -223,7 +223,7 @@ function Section({
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between text-left"
       >
-        <span className="text-lg font-semibold">{title}</span>
+        <span className="font-display text-xl uppercase">{title}</span>
         <ChevronDown
           className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`}
         />

@@ -98,13 +98,13 @@ function IdeaPage() {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="glass-panel glass-lift p-6">
-              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <p className="brutal-label">
                 Total time
               </p>
               <p className="mt-2 text-lg font-semibold">{data.total_estimated_time}</p>
             </div>
             <div className="glass-panel glass-lift p-6">
-              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <p className="brutal-label">
                 Overall difficulty
               </p>
               <p className="mt-2 text-lg font-semibold">{data.overall_difficulty}</p>
