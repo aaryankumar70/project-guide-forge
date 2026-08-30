@@ -64,7 +64,9 @@ async function generateWithGateway<T>(
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => "");
     if (res.status === 429) throw new AiError("Too many requests right now. Please try again shortly.");
-    if (res.status === 402) throw new AiError("AI credits are exhausted. Please add credits to continue.");
+    if (res.status === 402 || res.status === 401 || res.status === 403) {
+      throw new AiFallbackError("AI credits are exhausted. Please add credits to continue.");
+    }
     throw new AiError(`The AI service returned an error (${res.status}). ${detail.slice(0, 200)}`);
   }
 
