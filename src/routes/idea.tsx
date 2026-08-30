@@ -98,13 +98,13 @@ function IdeaPage() {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="glass-panel glass-lift p-6">
-              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <p className="brutal-label">
                 Total time
               </p>
               <p className="mt-2 text-lg font-semibold">{data.total_estimated_time}</p>
             </div>
             <div className="glass-panel glass-lift p-6">
-              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <p className="brutal-label">
                 Overall difficulty
               </p>
               <p className="mt-2 text-lg font-semibold">{data.overall_difficulty}</p>
@@ -120,7 +120,7 @@ function IdeaPage() {
                 transition={{ duration: 0.45, delay: categoryIndex * 0.06 }}
               >
                 <h3 className="flex items-center gap-3 text-lg font-semibold">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                  <span className="grid h-6 w-6 place-items-center border-[3px] border-ink bg-primary text-[11px] font-bold text-primary-foreground">
                     {category.order}
                   </span>
                   {category.category}
@@ -146,11 +146,11 @@ function IdeaPage() {
           <section className="mt-12">
             <h3 className="text-lg font-semibold">Learning sequence</h3>
             <div className="relative mt-5 pl-8">
-              <span className="absolute left-3 top-2 bottom-2 w-px bg-border" />
+              <span className="absolute left-3 top-2 bottom-2 w-[3px] bg-ink" />
               <div className="space-y-3">
                 {data.learning_sequence.map((step, index) => (
                   <div key={step} className="glass-panel relative p-4 text-sm">
-                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                    <span className="absolute -left-8 top-4 grid h-6 w-6 -translate-x-1/2 place-items-center border-[3px] border-ink bg-primary text-[11px] font-bold text-primary-foreground">
                       {index + 1}
                     </span>
                     {step}

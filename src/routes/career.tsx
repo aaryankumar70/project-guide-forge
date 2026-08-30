@@ -92,7 +92,7 @@ function CareerPage() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-center text-2xl font-semibold">{mutation.data.career}</h2>
           <div className="relative mt-8 pl-8">
-            <span className="absolute left-3 top-2 bottom-2 w-px bg-border" />
+            <span className="absolute left-3 top-2 bottom-2 w-[3px] bg-ink" />
             <div className="space-y-5">
               {mutation.data.roadmap.map((node, index) => (
                 <RoadmapCard key={`${node.order}-${node.skill}`} node={node} index={index} />
@@ -116,7 +116,7 @@ function RoadmapCard({ node, index }: { node: RoadmapNode; index: number }) {
       transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="glass-panel glass-lift relative p-6"
     >
-      <span className="absolute -left-8 top-7 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+      <span className="absolute -left-8 top-7 grid h-6 w-6 -translate-x-1/2 place-items-center border-[3px] border-ink bg-primary text-[11px] font-bold text-primary-foreground">
         {node.order}
       </span>
       <h3 className="text-lg font-semibold">{node.skill}</h3>
@@ -153,7 +153,7 @@ function RoadmapCard({ node, index }: { node: RoadmapNode; index: number }) {
                       href={resource.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background/50 px-3 py-2 text-xs font-medium transition-colors hover:border-primary/40"
+                      className="brutal-btn inline-flex items-center gap-1.5 bg-electric px-3 py-2 text-xs text-ink"
                     >
                       {resource.title}
                       <ExternalLink className="h-3 w-3 opacity-60" />
