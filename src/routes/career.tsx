@@ -6,8 +6,10 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { careerRoadmapFn } from "@/lib/pathforge.functions";
 import type { CareerRoadmap, RoadmapNode } from "@/types/pathforge";
+import { downloadCareerPdf } from "@/lib/download";
 import {
   Badge,
+  DownloadButton,
   ErrorState,
   LoadingState,
   PageShell,
@@ -99,7 +101,15 @@ function CareerPage() {
               ))}
             </div>
           </div>
-          <ResetButton label="Generate New Roadmap" onClick={() => mutation.reset()} />
+          <ResetButton
+            label="Generate New Roadmap"
+            onClick={() => mutation.reset()}
+            extra={
+              <DownloadButton
+                onClick={() => mutation.data && downloadCareerPdf(mutation.data)}
+              />
+            }
+          />
         </div>
       )}
     </PageShell>

@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight, Loader2, RefreshCw, TriangleAlert } from "lucide-react";
+import { ArrowRight, Download, Loader2, RefreshCw, TriangleAlert } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
 export function PageShell({
@@ -164,9 +164,18 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry: () 
   );
 }
 
-export function ResetButton({ label, onClick }: { label: string; onClick: () => void }) {
+export function ResetButton({
+  label,
+  onClick,
+  extra,
+}: {
+  label: string;
+  onClick: () => void;
+  extra?: ReactNode;
+}) {
   return (
-    <div className="mt-10 flex justify-center">
+    <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+      {extra}
       <button
         type="button"
         onClick={onClick}
@@ -175,5 +184,17 @@ export function ResetButton({ label, onClick }: { label: string; onClick: () => 
         <RefreshCw className="h-4 w-4" /> {label}
       </button>
     </div>
+  );
+}
+
+export function DownloadButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="brutal-btn inline-flex items-center gap-2 bg-electric px-6 py-4 text-sm text-ink"
+    >
+      <Download className="h-4 w-4" /> Download PDF
+    </button>
   );
 }

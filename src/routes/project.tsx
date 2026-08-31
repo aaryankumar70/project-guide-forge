@@ -6,8 +6,10 @@ import { ChevronDown, Sparkles } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { projectBreakdownFn } from "@/lib/pathforge.functions";
 import type { ProjectBreakdown, StackChoice } from "@/types/pathforge";
+import { downloadProjectPdf } from "@/lib/download";
 import {
   Badge,
+  DownloadButton,
   ErrorState,
   LoadingState,
   PageShell,
@@ -182,7 +184,11 @@ function ProjectPage() {
             </div>
           </Section>
 
-          <ResetButton label="Break Down Another Project" onClick={() => mutation.reset()} />
+          <ResetButton
+            label="Break Down Another Project"
+            onClick={() => mutation.reset()}
+            extra={<DownloadButton onClick={() => data && downloadProjectPdf(data)} />}
+          />
         </div>
       )}
     </PageShell>

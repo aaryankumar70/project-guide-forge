@@ -5,8 +5,10 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { reverseRoadmapFn } from "@/lib/pathforge.functions";
 import type { ReverseRoadmap } from "@/types/pathforge";
+import { downloadIdeaPdf } from "@/lib/download";
 import {
   Badge,
+  DownloadButton,
   ErrorState,
   LoadingState,
   PageShell,
@@ -160,7 +162,11 @@ function IdeaPage() {
             </div>
           </section>
 
-          <ResetButton label="Try Another Idea" onClick={() => mutation.reset()} />
+          <ResetButton
+            label="Try Another Idea"
+            onClick={() => mutation.reset()}
+            extra={<DownloadButton onClick={() => data && downloadIdeaPdf(data)} />}
+          />
         </div>
       )}
     </PageShell>
