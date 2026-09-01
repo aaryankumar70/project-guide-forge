@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { motion } from "motion/react";
+import { Lightbulb } from "lucide-react";
 import { useState } from "react";
 import { reverseRoadmapFn } from "@/lib/pathforge.functions";
 import type { ReverseRoadmap } from "@/types/pathforge";
@@ -128,6 +129,34 @@ function IdeaPage() {
               {data.relevance_reasoning}
             </p>
           </motion.div>
+
+          {data.practical_recommendations.length > 0 && (
+            <motion.section
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.14 }}
+              className="brutal-box mt-4 border-[3px] border-ink bg-electric p-6 sm:p-8"
+            >
+              <h3 className="flex items-center gap-3 text-lg font-semibold text-ink">
+                <Lightbulb className="h-5 w-5" />
+                Practical recommendations
+              </h3>
+              <p className="brutal-label mt-1 text-ink/70">Make this idea more buildable</p>
+              <div className="mt-4 space-y-3">
+                {data.practical_recommendations.map((rec, index) => (
+                  <div
+                    key={rec}
+                    className="glass-panel relative border-[3px] border-ink p-4 pl-12 text-sm font-bold text-ink"
+                  >
+                    <span className="absolute left-3 top-4 grid h-6 w-6 place-items-center border-[3px] border-ink bg-acid text-[11px] font-bold">
+                      {index + 1}
+                    </span>
+                    {rec}
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+          )}
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="glass-panel glass-lift p-6">

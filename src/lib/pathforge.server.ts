@@ -35,6 +35,7 @@ const reverseSchema = obj({
   relevance_score: num,
   relevance_verdict: str,
   relevance_reasoning: str,
+  practical_recommendations: { type: "array", items: str },
   skills_and_tech: {
     type: "array",
     items: obj({
@@ -101,7 +102,8 @@ export function generateReverseRoadmap(idea: string) {
     schemaName: "reverse_roadmap",
     schema: reverseSchema,
     instructions: `${BASE}\nGiven a product ambition, infer the skills and technologies needed to build it. Group into 4-6 ordered categories (e.g. Frontend, Backend, Database, DevOps, ML) with 2-4 items each. Provide a 5-7 step learning sequence, a realistic total time estimate and overall difficulty.
-Also rate the idea's relevance/practicality: relevance_score is an integer 1-10 (10 = highly relevant, feasible and valuable to learn from; 1 = vague, unrealistic or meaningless). Give a short relevance_verdict label (e.g. "Highly Relevant", "Worth Building", "Ambitious but Valid", "Too Vague") and 1-2 sentences of relevance_reasoning explaining the score.`,
+Also rate the idea's relevance/practicality: relevance_score is an integer 1-10 (10 = highly relevant, feasible and valuable to learn from; 1 = vague, unrealistic or meaningless). Give a short relevance_verdict label (e.g. "Highly Relevant", "Worth Building", "Ambitious but Valid", "Too Vague") and 1-2 sentences of relevance_reasoning explaining the score.
+Also give 3-5 practical_recommendations: concrete, actionable suggestions to make the idea more practical and buildable as a learning project (e.g. narrow the scope to an MVP, pick a specific niche, start with a simpler core feature, reuse existing APIs/services instead of building from scratch). Each recommendation is 1-2 sentences.`,
     input: `Product ambition: ${idea}`,
   });
 }

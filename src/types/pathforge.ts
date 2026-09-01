@@ -38,6 +38,7 @@ export interface ReverseRoadmap {
   relevance_score: number;
   relevance_verdict: string;
   relevance_reasoning: string;
+  practical_recommendations: string[];
   skills_and_tech: ReverseCategory[];
   learning_sequence: string[];
   total_estimated_time: string;
