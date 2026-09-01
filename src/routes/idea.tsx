@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { motion } from "motion/react";
+import { Lightbulb } from "lucide-react";
 import { useState } from "react";
 import { reverseRoadmapFn } from "@/lib/pathforge.functions";
 import type { ReverseRoadmap } from "@/types/pathforge";
