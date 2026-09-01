@@ -35,6 +35,9 @@ export interface ReverseCategory {
 export interface ReverseRoadmap {
   product_idea: string;
   overview: string;
+  relevance_score: number;
+  relevance_verdict: string;
+  relevance_reasoning: string;
   skills_and_tech: ReverseCategory[];
   learning_sequence: string[];
   total_estimated_time: string;

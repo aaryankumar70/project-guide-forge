@@ -98,6 +98,37 @@ function IdeaPage() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{data.overview}</p>
           </motion.div>
 
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08 }}
+            className="brutal-box mt-4 border-[3px] border-ink bg-punch p-6 sm:p-8"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="brutal-label text-ink">Relevance score</p>
+                <p className="mt-2 flex items-end gap-2">
+                  <span className="shine-text text-5xl sm:text-6xl">{data.relevance_score}</span>
+                  <span className="text-xl font-bold text-ink">/10</span>
+                </p>
+              </div>
+              <div className="flex-1 sm:max-w-[220px]">
+                <div className="h-6 border-[3px] border-ink bg-background">
+                  <div
+                    className="h-full bg-electric"
+                    style={{ width: `${Math.min(100, Math.max(0, data.relevance_score * 10))}%` }}
+                  />
+                </div>
+                <div className="mt-3 flex justify-end">
+                  <Badge tone="primary">{data.relevance_verdict}</Badge>
+                </div>
+              </div>
+            </div>
+            <p className="mt-4 border-l-[6px] border-ink bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground">
+              {data.relevance_reasoning}
+            </p>
+          </motion.div>
+
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="glass-panel glass-lift p-6">
               <p className="brutal-label">

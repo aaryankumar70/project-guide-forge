@@ -32,6 +32,9 @@ const careerSchema = obj({
 const reverseSchema = obj({
   product_idea: str,
   overview: str,
+  relevance_score: num,
+  relevance_verdict: str,
+  relevance_reasoning: str,
   skills_and_tech: {
     type: "array",
     items: obj({
@@ -97,7 +100,8 @@ export function generateReverseRoadmap(idea: string) {
   return generateStructured<ReverseRoadmap>({
     schemaName: "reverse_roadmap",
     schema: reverseSchema,
-    instructions: `${BASE}\nGiven a product ambition, infer the skills and technologies needed to build it. Group into 4-6 ordered categories (e.g. Frontend, Backend, Database, DevOps, ML) with 2-4 items each. Provide a 5-7 step learning sequence, a realistic total time estimate and overall difficulty.`,
+    instructions: `${BASE}\nGiven a product ambition, infer the skills and technologies needed to build it. Group into 4-6 ordered categories (e.g. Frontend, Backend, Database, DevOps, ML) with 2-4 items each. Provide a 5-7 step learning sequence, a realistic total time estimate and overall difficulty.
+Also rate the idea's relevance/practicality: relevance_score is an integer 1-10 (10 = highly relevant, feasible and valuable to learn from; 1 = vague, unrealistic or meaningless). Give a short relevance_verdict label (e.g. "Highly Relevant", "Worth Building", "Ambitious but Valid", "Too Vague") and 1-2 sentences of relevance_reasoning explaining the score.`,
     input: `Product ambition: ${idea}`,
   });
 }
