@@ -169,6 +169,11 @@ export async function downloadIdeaPdf(data: ReverseRoadmap) {
   pdf.body(data.overview);
   pdf.meta(`Relevance score: ${data.relevance_score}/10 — ${data.relevance_verdict}`);
   pdf.body(data.relevance_reasoning);
+  if (data.practical_recommendations.length > 0) {
+    pdf.heading("Practical recommendations");
+    data.practical_recommendations.forEach((rec) => pdf.bullet(rec));
+    pdf.gap(2);
+  }
   pdf.meta(`Total time: ${data.total_estimated_time}   |   Overall difficulty: ${data.overall_difficulty}`);
   pdf.gap(4);
   data.skills_and_tech.forEach((category) => {

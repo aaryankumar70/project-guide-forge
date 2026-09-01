@@ -35,6 +35,7 @@ const reverseSchema = obj({
   relevance_score: num,
   relevance_verdict: str,
   relevance_reasoning: str,
+  practical_recommendations: { type: "array", items: str },
   skills_and_tech: {
     type: "array",
     items: obj({
