@@ -167,6 +167,8 @@ export async function downloadIdeaPdf(data: ReverseRoadmap) {
   const pdf = await build("Idea Breakdown");
   pdf.title(data.product_idea);
   pdf.body(data.overview);
+  pdf.meta(`Relevance score: ${data.relevance_score}/10 — ${data.relevance_verdict}`);
+  pdf.body(data.relevance_reasoning);
   pdf.meta(`Total time: ${data.total_estimated_time}   |   Overall difficulty: ${data.overall_difficulty}`);
   pdf.gap(4);
   data.skills_and_tech.forEach((category) => {
