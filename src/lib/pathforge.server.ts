@@ -32,6 +32,9 @@ const careerSchema = obj({
 const reverseSchema = obj({
   product_idea: str,
   overview: str,
+  relevance_score: num,
+  relevance_verdict: str,
+  relevance_reasoning: str,
   skills_and_tech: {
     type: "array",
     items: obj({
