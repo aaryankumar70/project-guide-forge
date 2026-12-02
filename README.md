@@ -1,8 +1,7 @@
 
 The app must have ONLY three core features and nothing else. No authentication, no user accounts, no dashboards, no analytics, no notifications.
 
-TECH STACK:
-
+TECH ST
 - Frontend: React + TypeScript
 
 - Styling: Tailwind CSS with custom CSS for glassmorphism
