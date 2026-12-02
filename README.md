@@ -1,20 +1,3 @@
-# PathForge: Your AI Learning Compass
-
-Build a modern AI-powered web application called "PathForge".
-
-Tagline:
-
-"Choose your destination. We'll build your path."
-
-GOAL:
-
-A focused, premium-feeling app that helps students and learners answer:
-
-- "What should I learn for a specific career?"
-
-- "What skills do I need to build a product like X?"
-
-- "How do I technically build a specific project?"
 
 The app must have ONLY three core features and nothing else. No authentication, no user accounts, no dashboards, no analytics, no notifications.
 
