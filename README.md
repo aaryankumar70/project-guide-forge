@@ -12,10 +12,6 @@ TECH ST
 
 - Database: None required (no persistence needed)
 
-- Deployment-ready structure (e.g., Vercel/Netlify friendly)
-
-DESIGN SYSTEM:
-
 - Apple-inspired minimal design
 
 - Glassmorphism:
