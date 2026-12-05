@@ -2,7 +2,7 @@
 The app must have ONLY three core features and nothing else. No authentication, no user accounts, no dashboards, no analytics, no n
 - Frontend: React + TypeScript
 
-- Styling: Tailwind CSS with custom CSS for glassmorphism
+
 
 - Animations: Framer Motion (or similar) for smooth transitions
 
