@@ -1,7 +1,5 @@
 
-The app must have ONLY three core features and nothing else. No authentication, no user accounts, no dashboards, no analytics, no n
-- 
-
+The app must have ONLY three core features and nothing else. No authentication, no user accounts, no dashboards,
   - Final: Execution plan as a vertical timeline with steps
 
 - 
