@@ -13,9 +13,7 @@ The app must have ONLY three core features and nothing else. No authentication, 
 
    - Loading and error states are implemented.
 
-   - Responsive on mobile and desktop.
 
-3. Scope:
 
    - No extra features beyond:
 
