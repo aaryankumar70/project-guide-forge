@@ -9,10 +9,7 @@ The app must have ONLY three core features and nothing else. No authentication, 
 
      - Input → AI → Structured roadmap/breakdown → Beautiful UI.
 
-   - Loading and error states are implemented.
-
-
-
+   
    - No extra features beyond:
 
      - Homepage
